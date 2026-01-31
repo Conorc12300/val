@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>For You ❤️</title>
+  <meta name="description" content="A tiny Valentine’s e-card site." />
+  <style>
+    :root{
+      --bg1:#0b0014;
+      --bg2:#1a0033;
+      --card:#12001f;
+      --text:#fff;
+      --muted:rgba(255,255,255,.75);
+      --accent:#ff4da6;
+      --accent2:#ffb3d9;
+      --shadow: 0 24px 80px rgba(0,0,0,.55);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(255,77,166,.18), transparent 60%),
+        radial-gradient(900px 500px at 85% 40%, rgba(255,179,217,.14), transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+    .card{
+      width:min(760px, 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:28px;
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(500px 200px at 20% 0%, rgba(255,77,166,.35), transparent 60%),
+                  radial-gradient(500px 200px at 90% 10%, rgba(255,179,217,.25), transparent 60%);
+      filter: blur(18px);
+      opacity:.7;
+      pointer-events:none;
+    }
+    .inner{
+      position:relative;
+      padding:28px 26px 22px;
+    }
+    header{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      justify-content:space-between;
+      flex-wrap:wrap;
+    }
+    .badge{
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      color: var(--muted);
+      font-size:14px;
+      letter-spacing:.2px;
+    }
+    .badge b{color:var(--text); font-weight:650}
+    h1{
+      margin:18px 0 10px;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height:1.05;
+      letter-spacing:-.02em;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: clamp(15px, 2vw, 18px);
+      line-height:1.5;
+      max-width: 56ch;
+    }
+
+    .panel{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      margin-top:18px;
+    }
+    @media (max-width: 760px){
+      .panel{grid-template-columns:1fr}
+    }
+    .note{
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:22px;
+      padding:18px 18px 16px;
+    }
+    .note h2{
+      margin:0 0 8px;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+    .note p{
+      margin:0 0 10px;
+      color:rgba(255,255,255,.88);
+      line-height:1.6;
+      font-size:16px;
+      white-space:pre-wrap;
+    }
+    .sig{
+      margin-top:12px;
+      color: var(--accent2);
+      font-weight:650;
+    }
+
+    .actions{
+      background: rgba(0,0,0,.22);
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:22px;
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    button, a.btn{
+      appearance:none;
+      border:0;
+      border-radius:16px;
+      padding:12px 14px;
+      font-weight:650;
+      cursor:pointer;
+      transition: transform .08s ease, filter .2s ease;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      text-align:center;
+      user-select:none;
+    }
+    button:active, a.btn:active{transform: translateY(1px)}
+    .primary{
+      background: linear-gradient(135deg, var(--accent), #ff2d7a);
+      color:#120010;
+    }
+    .ghost{
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.14);
+      color: var(--text);
+    }
+    .small{
+      font-size:13px;
+      color: var(--muted);
+      line-height:1.4;
+      margin-top:4px;
+    }
+
+    .hearts{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .heart{
+      position:absolute;
+      font-size: 18px;
+      opacity:.0;
+      transform: translateY(20px);
+      animation: floatUp 4.5s ease-in forwards;
+      text-shadow: 0 8px 24px rgba(0,0,0,.35);
+    }
+    @keyframes floatUp{
+      0%{ opacity:0; transform: translateY(20px) scale(.95); }
+      10%{opacity:.9}
+      100%{ opacity:0; transform: translateY(-260px) scale(1.2); }
+    }
+
+    footer{
+      margin-top:16px;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      color: rgba(255,255,255,.55);
+      font-size:12px;
+    }
+
+    .hidden{display:none !important}
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.7);
+      color: white;
+      border: 1px solid rgba(255,255,255,.18);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      opacity: 0;
+      transition: opacity .2s ease;
+      z-index: 9999;
+    }
+    .toast.show{opacity:1}
+    input, textarea{
+      width:100%;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.14);
+      color: white;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font: inherit;
+      outline: none;
+    }
+    textarea{min-height: 92px; resize: vertical}
+    .editor{
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255,255,255,.18);
+    }
+    .row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 520px){
+      .row{grid-template-columns:1fr}
+    }
+    label{font-size:12px; color: rgba(255,255,255,.65); display:block; margin: 0 0 6px}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card" role="main" aria-label="Valentine e-card">
+      <div class="hearts" id="hearts"></div>
+
+      <div class="inner">
+        <header>
+          <div class="badge">
+            💌 <span>To: <b id="toName">My Love</b></span>
+          </div>
+          <div class="badge">
+            💘 <span>From: <b id="fromName">Someone who adores you</b></span>
+          </div>
+        </header>
+
+        <h1 id="headline">Happy Valentine’s Day ❤️</h1>
+        <p class="sub" id="subtitle">
+          I just wanted you to have something small and sweet you can open anytime.
+        </p>
+
+        <div class="panel">
+          <section class="note" aria-label="Message">
+            <h2>My message</h2>
+            <p id="message">
+You make my days softer and my life brighter.
+Thank you for being you — I’m so lucky to have you.
+
+Happy Valentine’s Day ❤️
+            </p>
+            <div class="sig" id="signature">— Always yours</div>
+
+            <div class="editor" aria-label="Editor">
+              <div class="row">
+                <div>
+                  <label for="to">Her name</label>
+                  <input id="to" placeholder="e.g., Sophie" />
+                </div>
+                <div>
+                  <label for="from">Your name</label>
+                  <input id="from" placeholder="e.g., Jack" />
+                </div>
+              </div>
+
+              <div style="margin-top:10px">
+                <label for="msg">Message (you can paste your own)</label>
+                <textarea id="msg"></textarea>
+              </div>
+
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px">
+                <button class="ghost" id="apply">Update card</button>
+                <button class="ghost" id="makeLink">Create shareable link</button>
+              </div>
+
+              <div class="small">
+                Tip: “Create shareable link” updates the URL so you can copy it and send it to her.
+              </div>
+            </div>
+          </section>
+
+          <aside class="actions" aria-label="Actions">
+            <a class="btn primary" id="surprise" href="javascript:void(0)">
+              💖 Tap for a surprise
+            </a>
+            <button class="ghost" id="copyLink">🔗 Copy link</button>
+            <button class="ghost" id="toggleEdit">✍️ Hide/Show editor</button>
+            <div class="small">
+              Works on phone. No accounts. Just a cute little page.
+            </div>
+          </aside>
+        </div>
+
+        <footer>
+          <div>Made with love ✨</div>
+          <div id="dateLine"></div>
+        </footer>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+<script>
+  // ---------- Helpers ----------
+  const $ = (id) => document.getElementById(id);
+  const toast = (t) => {
+    const el = $("toast");
+    el.textContent = t;
+    el.classList.add("show");
+    setTimeout(() => el.classList.remove("show"), 1400);
+  };
+
+  // ---------- Date line ----------
+  const now = new Date();
+  $("dateLine").textContent = now.toLocaleDateString(undefined, { year:"numeric", month:"long", day:"numeric" });
+
+  // ---------- Heart animation ----------
+  function popHearts(count=16){
+    const container = $("hearts");
+    const emojis = ["💖","💘","💝","💕","💗","❤️"];
+    for(let i=0;i<count;i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      const left = Math.random()*100;
+      const delay = Math.random()*0.9;
+      const size = 16 + Math.random()*18;
+      h.style.left = left + "%";
+      h.style.bottom = (10 + Math.random()*20) + "px";
+      h.style.fontSize = size + "px";
+      h.style.animationDelay = delay + "s";
+      container.appendChild(h);
+      setTimeout(() => h.remove(), 5200);
+    }
+  }
+
+  $("surprise").addEventListener("click", () => popHearts(22));
+
+  // ---------- Shareable link via URL params ----------
+  // We store text in the URL using base64 so it stays readable-ish and works in messaging apps.
+  function encode(str){
+    return btoa(unescape(encodeURIComponent(str)));
+  }
+  function decode(str){
+    try { return decodeURIComponent(escape(atob(str))); }
+    catch { return ""; }
+  }
+
+  function applyToCard({to, from, msg}){
+    if (to) $("toName").textContent = to;
+    if (from) $("fromName").textContent = from;
+
+    if (msg) $("message").textContent = msg.trim();
+  }
+
+  function readFromInputs(){
+    return {
+      to: $("to").value.trim(),
+      from: $("from").value.trim(),
+      msg: $("msg").value.trim()
+    };
+  }
+
+  function setInputsFromCard(){
+    $("to").value = $("toName").textContent === "My Love" ? "" : $("toName").textContent;
+    $("from").value = $("fromName").textContent === "Someone who adores you" ? "" : $("fromName").textContent;
+    $("msg").value = $("message").textContent.trim();
+  }
+  setInputsFromCard();
+
+  function buildLink(){
+    const {to, from, msg} = readFromInputs();
+    const url = new URL(window.location.href);
+    if (to) url.searchParams.set("to", encode(to)); else url.searchParams.delete("to");
+    if (from) url.searchParams.set("from", encode(from)); else url.searchParams.delete("from");
+    if (msg) url.searchParams.set("msg", encode(msg)); else url.searchParams.delete("msg");
+    // keep it clean
+    return url.toString();
+  }
+
+  function applyFromURL(){
+    const url = new URL(window.location.href);
+    const to = decode(url.searchParams.get("to") || "");
+    const from = decode(url.searchParams.get("from") || "");
+    const msg = decode(url.searchParams.get("msg") || "");
+    if (to || from || msg){
+      applyToCard({to, from, msg});
+      setInputsFromCard();
+    }
+  }
+  applyFromURL();
+
+  $("apply").addEventListener("click", () => {
+    const {to, from, msg} = readFromInputs();
+    applyToCard({to, from, msg});
+    toast("Updated!");
+  });
+
+  $("makeLink").addEventListener("click", async () => {
+    const link = buildLink();
+    window.history.replaceState({}, "", link);
+    try{
+      await navigator.clipboard.writeText(link);
+      toast("Shareable link copied!");
+    } catch {
+      toast("Link updated in address bar");
+    }
+  });
+
+  $("copyLink").addEventListener("click", async () => {
+    const link = window.location.href;
+    try{
+      await navigator.clipboard.writeText(link);
+      toast("Link copied!");
+    } catch {
+      toast("Copy not supported—select the URL");
+    }
+  });
+
+  $("toggleEdit").addEventListener("click", () => {
+    const editor = document.querySelector(".editor");
+    editor.classList.toggle("hidden");
+    toast(editor.classList.contains("hidden") ? "Editor hidden" : "Editor shown");
+  });
+
+  // Gentle intro sparkle
+  setTimeout(() => popHearts(10), 400);
+</script>
+</body>
+</html>
